@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Your Matches</title>
+    <style>
+        body { font-family: sans-serif; background-color: #f4f4f9; color: #333; margin: 2em; }
+        .container { max-width: 600px; margin: auto; background: white; padding: 2em; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #d92662; }
+        .match-card { border: 1px solid #ddd; border-radius: 8px; padding: 1em; margin-top: 1em; }
+        .match-card h2 { margin-top: 0; }
+        .score { font-weight: bold; color: #d92662; }
+        .no-matches { color: #555; font-style: italic; }
+        a { color: #d92662; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Here Are Your Top Matches!</h1>
+
+        <div th:if="${not #lists.isEmpty(matches)}">
+            <div th:each="match : ${matches}" class="match-card">
+                <h2><span th:text="${match.name}"></span>, <span th:text="${match.age}"></span></h2>
+                <p th:text="${match.bio}"></p>
+                <p>Height: <span th:text="${match.height}"></span> cm</p>
+                <p class="score">Match Score: <span th:text="${#numbers.formatDecimal(match.matchScore, 1, 2)}"></span>%</p>
+            </div>
+        </div>
+
+        <div th:if="${#lists.isEmpty(matches)}">
+            <p class="no-matches">Sorry, no matches found based on your criteria. Try adjusting your preferences!</p>
+        </div>
+        
+        <hr style="margin-top: 2em;">
+        <a href="/find">Try again</a>
+    </div>
+</body>
+</html>

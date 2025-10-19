@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Find Matches</title>
+    <style>
+        body { font-family: sans-serif; background-color: #f4f4f9; color: #333; margin: 2em; }
+        .container { max-width: 600px; margin: auto; background: white; padding: 2em; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #d92662; }
+        label { display: block; margin-top: 1em; font-weight: bold; }
+        input, select { width: 100%; padding: 8px; margin-top: 0.5em; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        button { background-color: #d92662; color: white; padding: 10px 15px; border: none; border-radius: 4px; font-size: 1em; cursor: pointer; margin-top: 1.5em; }
+        .checkbox-group label { font-weight: normal; display: block; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Find Your Match  simplified 🏳️‍🌈</h1>
+        <form action="#" th:action="@{/find-my-matches}" th:object="${requestUser}" method="post">
+            
+            <label for="name">Your Name:</label>
+            <input type="text" id="name" th:field="*{name}" required />
+
+            <label for="country">Your Country:</label>
+            <input type="text" id="country" th:field="*{country}" required />
+
+            <label for="genderIdentity">Your Gender Identity:</label>
+            <select id="genderIdentity" th:field="*{genderIdentity}" required>
+                <option value="Woman">Woman</option>
+                <option value="Man">Man</option>
+                <option value="Agender">Agender</option>
+                <option value="Genderfluid">Genderfluid</option>
+                <option value="Non-binary">Non-binary</option>
+                <option value="Transgender Man">Transgender Man</option>
+                <option value="Transgender Woman">Transgender Woman</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <label>You are interested in:</label>
+            <div class="checkbox-group">
+                <label><input type="checkbox" th_field="*{sexualOrientation}" value="Woman" /> Woman</label>
+                <label><input type="checkbox" th_field="*{sexualOrientation}" value="Man" /> Man</label>
+                <label><input type="checkbox" th_field="*{sexualOrientation}" value="Agender" /> Agender</label>
+                <label><input type="checkbox" th_field="*{sexualOrientation}" value="Genderfluid" /> Genderfluid</label>
+                <label><input type="checkbox" th_field="*{sexualOrientation}" value="Non-binary" /> Non-binary</label>
+                <label><input type="checkbox" th_field="*{sexualOrientation}" value="Transgender Man" /> Transgender Man</label>
+                <label><input type="checkbox" th_field="*{sexualOrientation}" value="Transgender Woman" /> Transgender Woman</label>
+                <label><input type="checkbox" th_field="*{sexualOrientation}" value="Other" /> Other</label>
+            </div>
+
+            <button type="submit">Find My Matches</button>
+        </form>
+    </div>
+</body>
+</html>

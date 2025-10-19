@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Welcome to Open Hearts</title>
+    <style>
+        body { 
+            font-family: sans-serif; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            height: 100vh; 
+            margin: 0;
+            background-color: #fde4e4; 
+            text-align: center;
+        }
+        .welcome-container {
+            padding: 2em;
+        }
+        h1 { 
+            color: #d92662; 
+            font-size: 3em;
+            margin-bottom: 0.5em;
+        }
+        p {
+            color: #555;
+            font-size: 1.2em;
+        }
+        .start-button {
+            display: inline-block;
+            margin-top: 1.5em;
+            padding: 12px 25px;
+            background-color: #d92662;
+            color: white;
+            text-decoration: none;
+            font-size: 1.1em;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        .start-button:hover {
+            background-color: #b82052;
+        }
+    </style>
+</head>
+<body>
+    <div class="welcome-container">
+        <h1 th:text="'Welcome to ' + ${appName} + '! ❤️'">Welcome!</h1>
+        <p>The inclusive dating app built with heart.</p>
+        
+        <a href="/find" class="start-button">Find Your Match</a>
+    </div>
+</body>
+</html>
